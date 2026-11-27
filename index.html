@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>wego - لعبة أسئلة جماعية بالعربي أونلاين</title>
+<meta name="description" content="wego لعبة أسئلة جماعية بالعربي: أسماء ومدن، أعلام، كلمات، ذاكرة، ثقافة عامة وكرة القدم. العب مع أصدقائك حتى 8 لاعبين أونلاين أو ضد الكمبيوتر.">
+<meta property="og:title" content="wego - لعبة أسئلة جماعية بالعربي">
+<meta property="og:description" content="تحدَّ أصدقاءك حتى 8 لاعبين: أسماء ومدن، أعلام، كرة القدم والمزيد.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_AR">
+<meta name="theme-color" content="#6a3fc4">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="wego"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#241a30;--sf:#15111d;--ink:#fff;--mute:#d9cfe6;--ln:#372c47;--acc:#f0b8a4;--ai:#24141a;--hi:#f0b8a4;
+--o0:#000;--o1:#000;--o2:#000;--o3:#000;--i0:#fff;--i1:#fff;--i2:#fff;--i3:#fff;
+--a0:#8e3fd1;--a1:#d62f8f;--a2:#e8552f;--a3:#c13584;--a4:#7a45e0;--a5:#d9531e;--a6:#a53ec2;--a7:#e0457b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:linear-gradient(180deg,#6a3fc4,#d63aa8 38%,#f2527f 68%,#ff8f4a) fixed,#6a3fc4;color:var(--ink);font:17px/1.65 Rubik,Tahoma,sans-serif}
+main{max-width:620px;margin:0 auto;padding:16px}
+.logo{font:400 84px/1 Lalezar,Tahoma,sans-serif;text-align:center;margin:18px 0 4px;letter-spacing:2px;direction:ltr}
+.shapes{display:flex;justify-content:center;gap:10px;font-size:26px;margin-bottom:6px}
+.shapes b{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:400}
+.sub,.hint{text-shadow:0 1px 2px rgba(0,0,0,.35);color:var(--mute);text-align:center;margin:4px 0 14px;font-size:15px}
+.card{background:linear-gradient(180deg,#a38c7e,#8b6a6c 35%,#634a58 65%,#2f2236);border:1px solid #52446a;text-shadow:0 1px 2px rgba(0,0,0,.35);border-radius:18px;padding:18px;margin-bottom:14px}
+.qa{background:linear-gradient(180deg,#a38c7e,#8b6a6c 35%,#634a58 65%,#2f2236)}.qa .q{text-shadow:0 1px 3px rgba(0,0,0,.45)}.qa .top,.qa .hint,.qa .sub,.qa .tn{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.card .hint,.card .sub{color:#fff}.ag{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}.ag button{font-size:30px;padding:8px 0;border-radius:14px;border:2px solid transparent;background:rgba(0,0,0,.35)}.ag button.on{border-color:#fff;background:rgba(0,0,0,.65)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--mute);font-size:15px}
+.tag{background:var(--acc);color:var(--ai);border-radius:99px;padding:2px 14px;font-weight:700}
+h2{font:400 32px/1.3 Lalezar,Tahoma,sans-serif;margin:4px 0 8px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.btn{display:block;width:100%;background:var(--acc);color:var(--ai);border:0;border-radius:14px;padding:13px;font-weight:700;font-size:18px;margin-top:10px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ln)}
+.btn:disabled{opacity:.45;cursor:default}
+input{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--ink);margin:6px 0}
+.seg{display:flex;gap:8px;margin:8px 0}.seg button{flex:1;padding:10px 4px;background:var(--bg);color:var(--ink);border:2px solid var(--ln);border-radius:12px}
+.seg button.on{background:var(--acc);color:var(--ai);border-color:var(--acc);font-weight:700}
+.err{color:#d62f67;text-align:center;min-height:1.6em;font-weight:500}
+.code{font:400 72px/1.1 Lalezar,sans-serif;letter-spacing:10px;direction:ltr;text-align:center;background:var(--bg);border-radius:14px;padding:10px;margin:6px 0}
+.q{font:500 26px/1.5 Rubik,Tahoma,sans-serif;text-align:center;margin:8px 0 14px}
+.ex{display:block;font:400 54px/1.3 Lalezar,sans-serif;direction:ltr}
+.letter{font:400 120px/1.25 Lalezar,sans-serif;text-align:center;background:var(--acc);color:var(--ai);border-radius:18px;margin:4px 0 10px}
+.chips,.letters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 12px}
+.chips span,.letters span{background:var(--acc);color:var(--ai);font:400 30px/1.3 Lalezar,sans-serif;padding:2px 14px;border-radius:12px}
+.bar{height:8px;border-radius:9px;background:var(--ln);overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;width:100%;background:var(--hi)}
+.tn{display:block;text-align:center;font:400 26px Lalezar,sans-serif;color:var(--mute)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.opt{border:2px solid #52446a;border-radius:14px;padding:18px 8px;font-weight:700;font-size:20px;min-height:84px;position:relative}
+.opt s{position:absolute;top:6px;inset-inline-start:10px;text-decoration:none;opacity:.7;font-size:15px}
+.o0{background:var(--o0);color:var(--i0)}.o1{background:var(--o1);color:var(--i1)}.o2{background:var(--o2);color:var(--i2)}.o3{background:var(--o3);color:var(--i3)}
+.opt:disabled{opacity:.4}.opt.pick{opacity:1;outline:4px solid var(--ink)}.opt.good{opacity:1;outline:5px solid var(--ink)}.opt.bad{opacity:.25}
+.lb{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lb li{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:6px 10px}
+.lb li.me{outline:2px solid var(--acc)}
+.lb b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}
+.lb span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb em{color:var(--a3);font-style:normal;font-weight:700}.lb i{font:400 24px Lalezar,sans-serif;font-style:normal}
+label{display:block;font-weight:500;margin-top:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main><div id="app"><h1 style="text-align:center">wego</h1><p style="text-align:center">لعبة أسئلة جماعية بالعربي: أسماء ومدن، أعلام، كلمات، ذاكرة، ثقافة عامة وكرة القدم. العب مع أصدقائك حتى 8 لاعبين أونلاين.</p><noscript><p style="text-align:center">فعّل JavaScript لتلعب.</p></noscript></div></main>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const rnd=a=>a[Math.floor(Math.random()*a.length)],ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LV={easy:{n:'سهل',d:[7,10]},mid:{n:'متوسط',d:[4,7]},hard:{n:'صعب',d:[2,4]}};
+let db=null,uid=null,canOnline=false,net=null,me={id:'me',n:''},MY={sc:0},R=null,P={},plan=[],cur=-1,curPh='',tk=0,ht=0,keyFn=null,mine={},gain={},lv='mid';
+document.addEventListener('keydown',e=>keyFn&&keyFn(e));
+const PF={n:'لاعب',av:'',ok:false};try{const s=JSON.parse(localStorage.getItem('wego-pf')||'null');if(s){PF.n=s.n||PF.n;PF.av=s.av||''}}catch(e){}
+const AVS=['🦁','🐯','🦊','🐼','🐸','🦄','🐙','🦉','🐺','🦅','🐲','🤖','🦈','🐧','🦋','👑'];
+const avt=(s,n,z,ci=0)=>AVS.includes(s)?`<b style='width:${z}px;height:${z}px;border-radius:50%;display:grid;place-items:center;font-size:${Math.round(z*.55)}px;flex:none;background:var(--a${ci})'>${s}</b>`:s&&String(s).startsWith('data:image/jpeg;base64,')?`<img src='${esc(s)}' alt='' style='width:${z}px;height:${z}px;border-radius:50%;object-fit:cover;flex:none'>`:`<b style='width:${z}px;height:${z}px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:${Math.round(z/2.4)}px;flex:none;background:var(--a${ci})'>${esc((n||'؟')[0])}</b>`;
+
+/* ---------- بيانات اللعبة ---------- */
+const CATS=['اسم','مدينة أو بلد','حيوان'];
+const D={'ب':[['بسام','بتول'],['بغداد','بيروت'],['بقرة','بطة','بجع']],'ح':[['حسن','حنان','حسين'],['حلب','حمص','حائل'],['حصان','حمامة','حوت']],
+'د':[['دانة','داود','دعاء'],['دمشق','دبي','دهوك'],['دجاجة','دلفين','دب']],'س':[['سارة','سعد','سلمى'],['سامراء','سيول','سوريا'],['سمكة','سلحفاة','سنجاب']],
+'ش':[['شهد','شادي','شيماء'],['شقلاوة','شنغهاي','شيكاغو'],['شاة','شاهين','شمبانزي']],'ع':[['علي','عمر','عائشة'],['عمّان','عدن','عُمان'],['عصفور','عقرب','عنزة']],
+'م':[['محمد','مريم','مصطفى'],['مكة','مصر','مراكش'],['ماعز','مها','مهر']],'ن':[['نور','نادين','ناصر'],['نينوى','نابلس','نيويورك'],['نمر','نحلة','نعامة']],
+'ر':[['رنا','رامي','رغد'],['رام الله','روما','رومانيا'],['ريم','رخمة','ربيان']],'ك':[['كريم','كوثر','كاظم'],['كربلاء','كركوك','كندا'],['كلب','كنغر','كركدن']],
+'ز':[['زينب','زياد','زهراء'],['زاخو','زحلة','زيمبابوي'],['زرافة','زبابة','زنبور']],'ج':[['جاسم','جنى','جود'],['جدة','جنيف','جاكرتا'],['جمل','جرذ','جراد']],
+'ف':[['فاطمة','فارس','فرح'],['فلسطين','فيينا','فرنسا'],['فيل','فهد','فراشة']],'ط':[['طارق','طيبة','طه'],['طهران','طوكيو','طرابلس'],['طاووس','طائر','طنان']]};
+const norm=s=>s.trim().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/^ال(?=.{2})/,'');
+const sc=(a,L,c)=>{const n=norm(a);if(!n||n[0]!==norm(L)[0])return 0;return D[L][c].some(x=>norm(x)===n)?10:(n.length>=2?5:0)};
+const CAP=[['العراق','بغداد'],['مصر','القاهرة'],['السعودية','الرياض'],['الأردن','عمّان'],['المغرب','الرباط'],['تركيا','أنقرة'],['فرنسا','باريس'],['اليابان','طوكيو'],['الإمارات','أبوظبي'],['لبنان','بيروت'],['سوريا','دمشق'],['قطر','الدوحة'],['ألمانيا','برلين'],['إيطاليا','روما'],['إسبانيا','مدريد'],['الجزائر','الجزائر'],['ليبيا','طرابلس'],['السودان','الخرطوم'],['عُمان','مسقط'],['بريطانيا','لندن']];
+const CITY=[['أربيل','العراق'],['البصرة','العراق'],['الموصل','العراق'],['كركوك','العراق'],['النجف','العراق'],['السليمانية','العراق'],['الإسكندرية','مصر'],['جدة','السعودية'],['دبي','الإمارات'],['حلب','سوريا'],['إسطنبول','تركيا'],['الدار البيضاء','المغرب'],['مراكش','المغرب'],['وهران','الجزائر'],['صلالة','عُمان'],['ميلانو','إيطاليا'],['برشلونة','إسبانيا'],['ميونخ','ألمانيا']];
+const WORDS=['مدرسة','سيارة','شجرة','طائرة','مكتبة','حديقة','سمكة','نخلة','قهوة','صحراء','كتاب','جبل','بحر','قمر','شمس','مطر','دجلة','سفينة','مفتاح','ساعة'];
+const FLAGS=[['فرنسا','v','#0055a4','#fff','#ef4135'],['إيطاليا','v','#009246','#fff','#ce2b37'],['ألمانيا','h','#000','#dd0000','#ffce00'],['روسيا','h','#fff','#0039a6','#d52b1e'],['هولندا','h','#ae1c28','#fff','#21468b'],['بلجيكا','v','#000','#fdda24','#ef3340'],['أيرلندا','v','#169b62','#fff','#ff883e'],['رومانيا','v','#002b7f','#fcd116','#ce1126'],['بولندا','h','#fff','#dc143c'],['أوكرانيا','h','#0057b7','#ffd700'],['النمسا','h','#ed2939','#fff','#ed2939'],['المجر','h','#ce2939','#fff','#477050'],['بلغاريا','h','#fff','#00966e','#d62612'],['السويد','x','#006aa7','#fecc00'],['الدنمارك','x','#c8102e','#fff'],['فنلندا','x','#fff','#003580'],['اليابان','j'],['سويسرا','c'],['إسبانيا','q','#aa151b','#f1bf00']];
+const FB=[['ما اسم ملعب نادي ريال مدريد؟','سانتياغو برنابيو','كامب نو','واندا ميتروبوليتانو','مستايا'],['ما اسم ملعب نادي برشلونة الشهير؟','كامب نو','سانتياغو برنابيو','أولد ترافورد','أنفيلد'],['من هو الهداف التاريخي لنادي برشلونة؟','ليونيل ميسي','لويس سواريز','تشافي','رونالدينيو'],['من هو الهداف التاريخي لنادي ريال مدريد؟','كريستيانو رونالدو','كريم بنزيمة','راؤول','ألفريدو دي ستيفانو'],['من سجّل هدف التعادل في الدقيقة 93 بنهائي دوري أبطال أوروبا 2014 لريال مدريد؟','سيرخيو راموس','كريستيانو رونالدو','غاريث بيل','لوكا مودريتش'],['من هو مدرب برشلونة الذي حقق السداسية التاريخية عام 2009؟','بيب غوارديولا','لويس إنريكي','فرانك رايكارد','تيتو فيلانوفا'],['من أي نادٍ انضم نيمار إلى برشلونة عام 2013؟','سانتوس','فلامنغو','ساو باولو','إنترناسيونال'],['ما اسم أكاديمية برشلونة لتخريج اللاعبين؟','لا ماسيا','لا فابريكا','كانتيرا','أياكس'],['ما اللقب الشهير لنادي برشلونة؟','البلاوغرانا','الميرينغي','الروخيبلانكوس','الغواصات الصفراء'],['أي نادٍ هو الأكثر فوزاً بدوري أبطال أوروبا؟','ريال مدريد','برشلونة','ميلان','بايرن ميونخ'],['كم كرة ذهبية فاز بها ليونيل ميسي؟','ثمانية','سبعة','ستة','تسعة'],['كم لقباً لدوري أبطال أوروبا قاد زيدان ريال مدريد للفوز به كمدرب؟','ثلاثة','اثنان','أربعة','واحد'],['أي فريق خسر أمام برشلونة 6-1 في «الريمونتادا» عام 2017؟','باريس سان جيرمان','بايرن ميونخ','يوفنتوس','مانشستر سيتي'],['من الحارس الإسباني الذي حمل شارة قيادة ريال مدريد وفاز بكأس العالم 2010؟','إيكر كاسياس','خوسيه رينا','فيكتور فالديس','دافيد دي خيا'],['من مدرب ريال مدريد الذي فاز بدوري أبطال أوروبا عام 2022؟','كارلو أنشيلوتي','زين الدين زيدان','خوسيه مورينيو','سانتياغو سولاري']];
+const GEN2=[['كم عدد قلوب الأخطبوط؟','ثلاثة','اثنان','أربعة','واحد'],['ما اسم أصغر عظمة في جسم الإنسان؟','الركاب','المطرقة','السندان','الزند'],['كم عدد العظام في جسم الإنسان البالغ؟','206','212','196','300'],['ما أعمق نقطة معروفة في محيطات الأرض؟','خندق ماريانا','خندق بورتوريكو','بحر الصين','خليج المكسيك'],['ما أكثر عنصر وفرة في القشرة الأرضية؟','الأكسجين','الحديد','السيليكون','الألمنيوم'],['في أي عام انتهت الحرب العالمية الثانية؟','1945','1939','1918','1950'],['من هو أول إنسان مشى على سطح القمر؟','نيل أرمسترونغ','يوري غاغارين','باز ألدرين','جون غلين'],['أي ملك بابلي اشتهر بمسلّة قوانينه؟','حمورابي','نبوخذنصر','سرجون','آشور بانيبال'],['أي حضارة سكنت جنوب العراق وابتكرت الكتابة المسمارية؟','السومرية','الفرعونية','الفينيقية','الفارسية'],['أي كوكب له أكبر عدد من الأقمار المعروفة؟','زحل','المشتري','أورانوس','نبتون'],['ما أكبر صحراء حارة في العالم؟','الصحراء الكبرى','صحراء النفود','صحراء كالاهاري','صحراء غوبي'],['أي دولة هي الأكثر سكاناً في العالم؟','الهند','الصين','الولايات المتحدة','إندونيسيا'],['أي منتخب فاز بكأس آسيا لكرة القدم عام 2007؟','العراق','اليابان','السعودية','كوريا الجنوبية']];
+const GEN=[['ما أكبر كوكب في المجموعة الشمسية؟','المشتري','الأرض','المريخ','زحل'],['ما أسرع حيوان بري؟','الفهد','الأسد','الحصان','النمر'],['أي نهر يمر في مدينة بغداد؟','دجلة','النيل','الفرات','الأردن'],
+['ما أكبر محيط في العالم؟','الهادئ','الأطلسي','الهندي','المتجمد الشمالي'],['أي حيوان يلقب بسفينة الصحراء؟','الجمل','الحصان','الفيل','الغزال'],['ما أصغر كوكب في المجموعة الشمسية؟','عطارد','المريخ','الزهرة','نبتون'],
+['أي دولة تقع فيها الأهرامات الشهيرة في الجيزة؟','مصر','السودان','العراق','المغرب'],['ما أكبر قارة في العالم؟','آسيا','أفريقيا','أوروبا','أمريكا الشمالية'],['أي عضو في جسم الإنسان يضخ الدم؟','القلب','الكبد','الرئة','المعدة'],
+['أي كوكب يعرف بالكوكب الأحمر؟','المريخ','الزهرة','عطارد','أورانوس'],['ما أعلى جبل في العالم؟','إفرست','كيليمانجارو','مون بلان','أكونكاغوا'],['كم عدد اللاعبين في فريق كرة القدم داخل الملعب؟','أحد عشر','تسعة','عشرة','اثنا عشر'],
+['أي منتخب فاز بكأس آسيا لكرة القدم عام 2007؟','العراق','اليابان','السعودية','كوريا الجنوبية'],['ما الغاز الذي يتنفسه الإنسان ليعيش؟','الأكسجين','النيتروجين','الهيليوم','الهيدروجين']];
+
+/* ---------- بناء الأسئلة ---------- */
+const mk=(q,ans,pool)=>{const o=shuf([ans,...shuf(pool.filter(x=>x!==ans)).slice(0,3)]);return{q,o,a:o.indexOf(ans)}};
+const num=(txt,a)=>{const s=new Set([a]);while(s.size<4){const v=a+ri(-9,9);if(v>0)s.add(v)}const o=shuf([...s]).map(String);return{q:`<span class="ex">${txt} = ؟</span>`,o,a:o.indexOf(String(a))}};
+const geoQs=()=>{const caps=CAP.map(r=>r[1]),cs=[...new Set(CITY.map(r=>r[1]))];
+ return shuf([...shuf(CAP).slice(0,2).map(([c,x])=>mk(`ما عاصمة ${c}؟`,x,caps)),...shuf(CITY).slice(0,2).map(([c,x])=>mk(`في أي بلد تقع ${c}؟`,x,cs))])};
+const mathQs=()=>{let a=ri(12,89),b=ri(12,89),c=ri(13,60),d=ri(40,99),e=ri(3,12),f=ri(3,12),g=ri(3,9),h=ri(3,9),k=ri(2,20);
+ return [num(`${a} + ${b}`,a+b),num(`${d} − ${c}`,d-c),num(`${e} × ${f}`,e*f),num(`${g} × ${h} + ${k}`,g*h+k)]};
+const wordQs=()=>shuf(WORDS.filter(w=>w.length>=5)).slice(0,4).map(w=>{let s=shuf([...w]);for(let t=0;t<30&&s.join('')===w;t++)s=shuf([...w]);
+ const o=mk('',w,WORDS.filter(x=>x.length===w.length));o.q=`رتّب الحروف لتكوّن كلمة<div class="letters">${s.map(x=>`<span>${x}</span>`).join('')}</div>`;return o});
+const memQs=()=>Array.from({length:4},()=>{const sh=shuf(WORDS).slice(0,7),rest=WORDS.filter(w=>!sh.includes(w)),ans=rnd(sh),o=shuf([ans,...shuf(rest).slice(0,3)]);
+ return{q:'أي كلمة كانت ضمن القائمة؟',peek:`<div class="chips">${sh.map(w=>`<span>${w}</span>`).join('')}</div>`,pk:6,o,a:o.indexOf(ans)}});
+const flagSvg=n=>{const f=FLAGS.find(x=>x[0]===n),t=f[1],c=f.slice(2);let b='';if(t==='h'||t==='v'){const k=c.length;b=c.map((x,i)=>t==='h'?`<rect y='${i*2/k}' width='3' height='${2/k}' fill='${x}'/>`:`<rect x='${i*3/k}' width='${3/k}' height='2' fill='${x}'/>`).join('')}else if(t==='x')b=`<rect width='3' height='2' fill='${c[0]}'/><rect x='.9' width='.4' height='2' fill='${c[1]}'/><rect y='.8' width='3' height='.4' fill='${c[1]}'/>`;else if(t==='j')b=`<rect width='3' height='2' fill='#fff'/><circle cx='1.5' cy='1' r='.6' fill='#bc002d'/>`;else if(t==='c')b=`<rect width='3' height='2' fill='#d52b1e'/><rect x='1.25' y='.4' width='.5' height='1.2' fill='#fff'/><rect x='.9' y='.75' width='1.2' height='.5' fill='#fff'/>`;else b=`<rect width='3' height='2' fill='${c[0]}'/><rect y='.5' width='3' height='1' fill='${c[1]}'/>`;return `<svg viewBox='0 0 3 2' style='width:220px;max-width:75%;border-radius:8px;border:1px solid #52446a;display:block;margin:10px auto' role='img' aria-label='علم'>${b}</svg>`};
+const flagQs=()=>shuf(FLAGS).slice(0,4).map(f=>{const o=mk('',f[0],FLAGS.map(x=>x[0]));o.q='أي دولة يمثلها هذا العلم؟'+flagSvg(f[0]);return o});
+const fbQs=()=>shuf(FB).slice(0,5).map(([q,a,...d])=>{const o=shuf([a,...d]);return{q,o,a:o.indexOf(a)}});
+const genQs=()=>shuf(GEN2).slice(0,4).map(([q,a,...d])=>{const o=shuf([a,...d]);return{q,o,a:o.indexOf(a)}});
+function buildPlan(){const p=[{t:'names',c:'أسماء ومدن',L:rnd(Object.keys(D)),dur:45}];
+ const add=(c,qs)=>qs.forEach(q=>p.push({t:'mc',c,dur:12,...q}));
+ add('أعلام',flagQs());add('كلمات',wordQs());add('ذاكرة',memQs());add('ثقافة عامة',genQs());add('كرة القدم',fbQs());return p}
+
+/* ---------- الشبكة: محلي (فردي) وسحابي (غرف) ---------- */
+function localNet(){let room={},pl={},rl=()=>{},pll=()=>{},ck=-1;
+ const snap=()=>JSON.parse(JSON.stringify(pl));
+ function cpu(){if(room.status!=='play'||room.phase!=='ask'||ck===room.step)return;ck=room.step;const st=room.step,s=JSON.parse(room.plan)[st],[a,b]=LV[lv].d;
+  const d=s.t==='names'?{easy:38,mid:28,hard:18}[lv]:a+Math.random()*(b-a)+(s.pk||0);
+  setTimeout(()=>{if(room.step!==st||room.phase!=='ask')return;pl.cpu.sc+=s.t==='names'?30:10+Math.max(0,Math.ceil((12-(d-(s.pk||0)))*2));pl.cpu['k'+st]=1;pll(snap())},d*1000)}
+ return{host:true,init(r,p){room=r;pl=p},
+  setRoom(p){Object.assign(room,p);rl({...room});cpu()},setMe(p){Object.assign(pl.me,p);pll(snap())},
+  subRoom(f){rl=f;f({...room});cpu()},subPlayers(f){pll=f;f(snap())}}}
+let sock=null,joined=null,lastRoom=null,lastPl=null,cbRoom=()=>{},cbPl=()=>{},pend={},seq=0;
+function wsOpen(code){return new Promise((res,rej)=>{
+ const w=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws?room='+code);let ok=false;
+ w.onopen=()=>{ok=true;sock=w;res()};w.onerror=()=>{if(!ok)rej()};
+ w.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}
+  if(m.a){pend[m.a]&&pend[m.a](m.r);delete pend[m.a]}else if(m.e==='room'){lastRoom=m.d;cbRoom(m.d)}else if(m.e==='players'){lastPl=m.d;cbPl(m.d)}};
+ w.onclose=()=>{if(ok&&joined&&sock===w)setTimeout(reconnect,1500)}})}
+const emit=(e,d)=>{try{sock.send(JSON.stringify({e,d}))}catch(x){}};
+const emitP=(e,d)=>new Promise(r=>{const i=++seq;pend[i]=r;try{sock.send(JSON.stringify({e,d,i}))}catch(x){r(null)}});
+async function reconnect(){try{await wsOpen(joined.code);emitP('join',joined)}catch(e){setTimeout(reconnect,3000)}}
+function cloudNet(code,host){return{host,code,setRoom:p=>emit('room',p),setMe:p=>emit('me',p),
+ subRoom:f=>{cbRoom=f;lastRoom&&f(lastRoom)},subPlayers:f=>{cbPl=f;lastPl&&f(lastPl)}}}
+
+/* ---------- الواجهة العامة ---------- */
+const lb=()=>{const ids=Object.keys(P).sort();return Object.entries(P).sort((a,b)=>(b[1].sc||0)-(a[1].sc||0)).map(([id,p])=>
+ `<li class="${id===me.id?'me':''}">${avt(p.av,p.n,34,ids.indexOf(id)%8)}<span>${esc(p.n)}</span>${R&&R.status==='play'&&R.phase==='ask'&&('k'+R.step) in p?'<em>✓</em>':''}<i>${p.sc||0}</i></li>`).join('')};
+const logo=()=>`<div class="logo">wego</div><div class="shapes"><b style="background:#000;color:#fff">أ</b><b style="background:#000;color:#fff">ب</b><b style="background:#000;color:#fff">ج</b><b style="background:#000;color:#fff">د</b></div>`;
+const bar=s=>`<div class="bar"><i></i></div><span id="tn" class="tn">${s}</span>`;
+function runBar(sec,done){clearInterval(tk);const i=$('.bar i'),n=$('#tn');let left=sec;i.style.transition='none';i.style.width='100%';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{i.style.transition=`width ${sec}s linear`;i.style.width='0'}));
+ tk=setInterval(()=>{left--;n.textContent=Math.max(left,0);if(left<=0){clearInterval(tk);done()}},1000)}
+const nameVal=()=>PF.n;
+function profile(){let av=PF.av;
+ app.innerHTML=`${logo()}<div class="card center"><h2>ملفك الشخصي</h2><button id="ph" aria-label="اختيار صورة" style="border:0;background:none;padding:0"><span id="pv"></span></button><p class="hint">اضغط على الدائرة لاختيار صورتك</p><input id="nm" maxlength="14" placeholder="اسمك" autocomplete="off" value="${esc(PF.n==='لاعب'?'':PF.n)}"><input type="file" id="fi" accept="image/*" hidden><button class="btn" id="okp">تمام</button></div>`;
+ const draw=()=>{$('#pv').innerHTML=avt(av,$('#nm').value||'؟',110)};
+ $('#ph').onclick=()=>$('#fi').click();
+ $('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,96,96);av=c.toDataURL('image/jpeg',.72);draw()};im.src=r.result};r.readAsDataURL(f)};
+ $('#nm').oninput=draw;
+ $('#okp').onclick=()=>{PF.n=($('#nm').value.trim()||'لاعب').slice(0,14);PF.av=av;PF.ok=true;try{localStorage.setItem('wego-pf',JSON.stringify({n:PF.n,av:PF.av}))}catch(e){}menu();const h=(location.hash||'').slice(1);if(canOnline&&h.length>=4)$('#jn').click()};
+ draw()}
+
+/* ---------- القائمة ---------- */
+async function boot(){
+ try{uid=sessionStorage.getItem('wego-id')}catch(e){}
+ if(!uid){uid=Math.random().toString(36).slice(2,10);try{sessionStorage.setItem('wego-id',uid)}catch(e){}}
+ canOnline=true;
+ menu();
+}
+function profile(){let av=AVS.includes(PF.av)?PF.av:AVS[0];
+ app.innerHTML=`${logo()}<div class='card center'><h2>ملفك الشخصي</h2><div id='pv' style='display:flex;justify-content:center'></div><p class='hint'>اختر صورتك</p><div id='ag' class='ag'>${AVS.map(a=>`<button data-a='${a}' class='${a===av?'on':''}' aria-label='صورة'>${a}</button>`).join('')}</div><input id='nm' maxlength='14' placeholder='اسمك' autocomplete='off' value='${esc(PF.n==='لاعب'?'':PF.n)}'><button class='btn' id='okp'>تمام</button></div>`;
+ const draw=()=>{$('#pv').innerHTML=avt(av,'',110)};
+ $('#ag').onclick=e=>{const b=e.target.closest('button');if(!b)return;av=b.dataset.a;draw();[...$('#ag').children].forEach(x=>x.classList.toggle('on',x===b))};
+ $('#okp').onclick=()=>{PF.n=($('#nm').value.trim()||'لاعب').slice(0,14);PF.av=av;PF.ok=true;try{localStorage.setItem('wego-pf',JSON.stringify({n:PF.n,av:PF.av}))}catch(e){}menu();const h=(location.hash||'').slice(1);if(canOnline&&h.length>=4)$('#jn').click()};
+ draw()}
+function menu(){if(!PF.ok)return profile();
+ const h=(location.hash||'').slice(1).toUpperCase();
+ app.innerHTML=`${logo()}<p class="sub">ألعاب أسئلة وتحديات حتى 8 لاعبين</p>
+ <div class="card"><div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">${avt(PF.av,PF.n,48)}<b style="flex:1">${esc(PF.n)}</b><button class="btn alt" id="ed" style="width:auto;margin:0;padding:8px 16px">تعديل</button></div>
+ <b>ضد الكمبيوتر</b><p class="hint" style="text-align:start;margin:0">الكمبيوتر جوابه دائماً صحيح، والمستوى يحدد سرعته.</p>
+ <div class="seg" id="l">${Object.entries(LV).map(([k,v])=>`<button data-v="${k}" class="${k==='mid'?'on':''}">${v.n}</button>`).join('')}</div>
+ <button class="btn" id="solo">العب فردي</button></div>
+ <div class="card"><b>مع الأصدقاء (أونلاين)</b>
+ ${canOnline?'':'<p class="hint" style="text-align:start">اللعب الجماعي غير متاح في هذه النافذة: يحتاج حساب Claude مسجل الدخول وصلاحية المشاركة.</p>'}
+ <button class="btn" id="mk" ${canOnline?'':'disabled'}>إنشاء غرفة خاصة</button>
+ <input id="code" maxlength="4" placeholder="رمز الغرفة" value="${esc(h.slice(0,4))}" style="text-align:center;letter-spacing:6px;direction:ltr" ${canOnline?'':'disabled'}>
+ <button class="btn alt" id="jn" ${canOnline?'':'disabled'}>انضم إلى غرفة</button><div class="err" id="err"></div></div>`;
+ $('#l').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('#l').children].forEach(x=>x.classList.remove('on'));b.classList.add('on');lv=b.dataset.v};
+ $('#ed').onclick=profile;$('#solo').onclick=solo;$('#mk').onclick=()=>guard(create);$('#jn').onclick=()=>guard(join);
+}
+async function guard(f){const e=$('#err');e.textContent='';try{await f()}catch(x){e.textContent=x&&x.say?x.say:'تعذّر الاتصال، حاول مرة ثانية'}}
+const say=m=>{throw{say:m}};
+function solo(){const n=nameVal();me={id:'me',n};MY.sc=0;net=localNet();
+ net.init({host:'me',status:'play',step:0,phase:'ask',plan:JSON.stringify(buildPlan())},{me:{n,sc:0,av:PF.av},cpu:{n:'الكمبيوتر',sc:0}});enter()}
+async function create(){const n=nameVal();me={id:uid,n};MY.sc=0;let code,r=null;
+ for(let t=0;t<6&&!(r&&r.ok);t++){code=Array.from({length:4},()=>rnd([...'ABCDEFGHJKMNPQRSTUVWXYZ23456789'])).join('');
+  await wsOpen(code);r=await emitP('create',{id:uid,n,av:PF.av});if(!(r&&r.ok)){try{sock.close()}catch(e){}}}
+ if(!(r&&r.ok))say('تعذّر إنشاء الغرفة');
+ joined={code,id:uid,n,av:PF.av};net=cloudNet(code,true);try{location.hash=code}catch(e){}enter()}
+async function join(){const n=nameVal(),code=$('#code').value.trim().toUpperCase();if(code.length<4)say('اكتب رمز الغرفة');
+ await wsOpen(code);const r=await emitP('join',{code,id:uid,n,av:PF.av});if(!r||!r.ok){try{sock.close()}catch(e){}say((r&&r.err)||'تعذّر الانضمام')}
+ me={id:uid,n};MY.sc=r.sc||0;joined={code,id:uid,n,av:PF.av};net=cloudNet(code,r.host);try{location.hash=code}catch(e){}enter()}
+function enter(){R=null;P={};cur=-1;curPh='';mine={};gain={};net.subPlayers(onPlayers);net.subRoom(onRoom)}
+
+/* ---------- مزامنة الغرفة ---------- */
+function onPlayers(p){P=p;const el=$('#lb');if(el)el.innerHTML=lb();
+ if(R&&R.status==='lobby'){const b=$('#cnt');if(b)b.textContent=Object.keys(P).length+' / 8'}
+ if(net.host&&R&&R.status==='play'&&R.phase==='ask'){const k='k'+R.step,v=Object.values(P);if(v.length&&v.every(x=>k in x))hostReveal(R.step)}}
+function onRoom(r){const prev=R;R=r;
+ if(r.status==='lobby')return prev&&prev.status==='lobby'?0:lobby();
+ if(r.status==='end')return endScr();
+ if(!plan.length||(prev&&prev.status==='lobby')||!prev)plan=JSON.parse(r.plan);
+ if(r.step!==cur||r.phase!==curPh)renderStep()}
+function hostReveal(st){if(!R||R.step!==st||R.phase!=='ask')return;clearTimeout(ht);net.setRoom({phase:'reveal'})}
+function lobby(){app.innerHTML=`${logo()}<div class="card"><p class="sub">رمز الغرفة</p><div class="code">${net.code}</div>
+ <p class="hint">أرسل الرمز أو انسخ الرابط من شريط العنوان. اللاعبون <span id="cnt">1 / 8</span></p>
+ <button class="btn alt" id="cp">نسخ الرابط</button></div><div class="card"><ul id="lb" class="lb">${lb()}</ul>
+ ${net.host?'<button class="btn" id="go">ابدأ اللعبة</button>':'<p class="hint">بانتظار المضيف ليبدأ اللعبة…</p>'}</div>`;
+ $('#cp').onclick=async e=>{try{await navigator.clipboard.writeText(location.href);e.target.textContent='تم النسخ'}catch(x){e.target.textContent='انسخ الرابط من شريط العنوان'}};
+ if(net.host)$('#go').onclick=()=>net.setRoom({status:'play',step:0,phase:'ask',plan:JSON.stringify(buildPlan())})}
+
+/* ---------- عرض الخطوات ---------- */
+function renderStep(){const st=R.step,s=plan[st];cur=st;curPh=R.phase;clearInterval(tk);clearTimeout(ht);keyFn=null;
+ const head=`<div class="top"><span class="tag">${s.c}</span><span>${st+1} / ${plan.length}</span></div>`;
+ if(R.phase==='reveal'){reveal(s,st,head);if(net.host)ht=setTimeout(()=>{st+1>=plan.length?net.setRoom({status:'end'}):net.setRoom({step:st+1,phase:'ask'})},4500);return}
+ if(net.host)ht=setTimeout(()=>hostReveal(st),((s.dur||15)+(s.pk||0)+4)*1000);
+ s.t==='names'?namesUI(s,st,head):mcUI(s,st,head)}
+const board=()=>`<div class="card"><ul id="lb" class="lb">${lb()}</ul></div>`;
+function mcUI(s,st,head){let done=false,t0=0;
+ const opts=()=>{t0=Date.now();
+  app.innerHTML=`<div class="card qa">${head}<div class="q">${s.q}</div>${bar(s.dur)}<div class="opts">${s.o.map((o,k)=>`<button class="opt o${k}" data-k="${k}"><s>${'أبجد'[k]}</s>${esc(o)}</button>`).join('')}</div><p class="hint" id="msg">كل ما جاوبت أسرع، تاخذ نقاط أكثر</p></div>${board()}`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  keyFn=e=>{const k=+e.key-1;if(k>=0&&k<4)pick(k)};runBar(s.dur,()=>pick(-1))};
+ function pick(k){if(done)return;done=true;clearInterval(tk);const el=(Date.now()-t0)/1000,pts=k===s.a?10+Math.max(0,Math.ceil((12-el)*2)):0;
+  MY.sc+=pts;mine[st]=k;gain[st]=pts;net.setMe({['k'+st]:k,sc:MY.sc});
+  app.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(i===k)b.classList.add('pick')});$('#msg').textContent=k<0?'انتهى الوقت':(pts?'+'+pts+' نقطة. ':'إجابة خاطئة. ')+'ننتظر البقية…'}
+ if(s.pk){app.innerHTML=`<div class="card qa">${head}<p class="sub">احفظ الكلمات قبل أن تختفي</p>${s.peek}${bar(s.pk)}</div>${board()}`;runBar(s.pk,opts)}else opts()}
+function namesUI(s,st,head){let sent=false;
+ app.innerHTML=`<div class="card qa">${head}<div class="letter">${s.L}</div>${bar(s.dur)}
+ ${CATS.map(c=>`<label>${c}<input autocomplete="off" placeholder="تبدأ بحرف ${s.L}"></label>`).join('')}<button class="btn" id="fin">تم</button></div>${board()}`;
+ const ins=[...app.querySelectorAll('input')];ins[0].focus();
+ const fin=()=>{if(sent)return;sent=true;clearInterval(tk);const pts=ins.map((e,c)=>sc(e.value,s.L,c)),t=pts.reduce((a,b)=>a+b,0);
+  MY.sc+=t;net.setMe({['k'+st]:1,sc:MY.sc});
+  $('.card').innerHTML=`${head}<div class="q">حصلت على ${t} نقطة</div>${ins.map((e,c)=>`<p>${CATS[c]}: <b>${esc(e.value.trim())||'—'}</b> (${pts[c]})</p>`).join('')}<p class="hint">الكلمة الموجودة في قائمة اللعبة 10 نقاط، والبداية الصحيحة 5. ننتظر البقية…</p>`};
+ ins.forEach((e,i)=>e.onkeydown=ev=>{if(ev.key==='Enter')i<2?ins[i+1].focus():fin()});$('#fin').onclick=fin;runBar(s.dur,fin)}
+function reveal(s,st,head){
+ if(s.t==='names'){app.innerHTML=`<div class="card qa">${head}<div class="q">انتهت جولة الأسماء والمدن</div></div>${board()}`;return}
+ const k=mine[st];
+ app.innerHTML=`<div class="card qa">${head}<div class="q">${s.q}</div><div class="opts">${s.o.map((o,i)=>`<button class="opt o${i} ${i===s.a?'good':(i===k?'pick bad':'bad')}" disabled><s>${'أبجد'[i]}</s>${esc(o)}</button>`).join('')}</div>
+ <p class="hint">${k===s.a?'إجابة صحيحة! +'+(gain[st]||0)+' نقطة':(k>=0?'إجابة غير صحيحة':'ما جاوبت')}</p></div>${board()}`}
+function endScr(){clearInterval(tk);clearTimeout(ht);keyFn=null;const sorted=Object.values(P).sort((a,b)=>(b.sc||0)-(a.sc||0));
+ const top=sorted[0],tie=sorted[1]&&sorted[1].sc===top.sc;
+ app.innerHTML=`${logo()}<div class="card"><p class="sub">انتهت اللعبة</p><h2 style="text-align:center">${tie?'تعادل!':'الفائز: '+esc(top.n)}</h2><ul id="lb" class="lb">${lb()}</ul>
+ <button class="btn" id="again">العب مرة ثانية</button></div>`;$('#again').onclick=()=>{try{location.hash=''}catch(e){}location.reload()}}
+boot();
+</script></body></html>
